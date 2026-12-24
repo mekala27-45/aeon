@@ -47,3 +47,18 @@ def test_random_too_many_segments():
 
     with pytest.raises(ValueError):
         segmenter.fit(np.arange(5, dtype=float))
+
+
+@pytest.mark.parametrize(
+    "random_state", [np.int64(7), np.random.RandomState(7)], ids=["np_int", "rng"]
+)
+def test_random_numpy_random_state(random_state):
+    """Accept the numpy seeds and RandomState instances documented for random_state."""
+    data = np.arange(50, dtype=float)
+    expected = RandomSegmenter(random_state=7, n_segments=4).fit_predict(data)
+
+    change_points = RandomSegmenter(
+        random_state=random_state, n_segments=4
+    ).fit_predict(data)
+
+    np.testing.assert_array_equal(change_points, expected)

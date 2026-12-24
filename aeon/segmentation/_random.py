@@ -1,8 +1,7 @@
 """RandomSegmenter class, randomly segments a series."""
 
-import random
-
 import numpy as np
+from sklearn.utils import check_random_state
 
 from aeon.segmentation.base import BaseSegmenter
 
@@ -56,10 +55,9 @@ class RandomSegmenter(BaseSegmenter):
         """
         length = X.shape[1]
 
-        rng = random.Random()
-        rng.seed(self.random_state)
+        rng = check_random_state(self.random_state)
 
-        points = rng.sample(range(1, length), self.n_segments - 1)
+        points = rng.choice(np.arange(1, length), self.n_segments - 1, replace=False)
         self.breakpoints_ = sorted(points)
         return self
 
